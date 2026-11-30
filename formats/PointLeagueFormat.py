@@ -3,7 +3,7 @@ from typing import Dict, List, Optional
 from formats.base import TournamentFormat
 from models import Match, Schedule, Stage, Team
 
-class PointLeague(TournamentFormat):
+class PointLeagueFormat(TournamentFormat):
     def __init__(self, points_per_win: int = 3) -> None:
         self._points_per_win = points_per_win
 
