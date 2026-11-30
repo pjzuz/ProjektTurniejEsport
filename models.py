@@ -43,7 +43,7 @@ class Schedule:
         for match in self.matches:
             if match.id == matchId:
                 return match
-            raise ValueError(f"Nie ma meczu o takim id {matchId}")
+        raise ValueError(f"Nie ma meczu o takim id {matchId}")
 
     def getMatches(self)->List[Match]:
         return list(self.matches)
