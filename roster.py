@@ -15,4 +15,13 @@ class Roster:
     invited: List[Player] = field(default_factory=list)
 
 def acceptInvitation(player: Player, roster: Roster, allRosters: List[Roster]) -> None:
-    raise NotImplementedError
+    if player not in roster.invited:
+        raise ValueError("Gracz nia maz aproszenia do druzyny")
+    for other in allRosters:
+        if other is not roster and player in other.players:
+            raise ValueError("Gracz jest już w innej drużynie")
+
+    roster.invited.remove(player)
+    roster.players.append(player)
+    
+
