@@ -28,8 +28,7 @@ def playAll(tournament):
 
 def runDemo(title, fmt, teams):
     print(f"\n=== {title} ===")
-    tournament = Tournament(id=1, game=Game(id=1, name="Counter Strike 2"), teamLimit=8)
-    tournament.setFormat(fmt)
+    tournament = Tournament(id=1, game=Game(id=1, name="Counter Strike 2"), teamLimit=8, format=fmt)
     tournament.start(teams)
     print(f"Harmonogram po starcie ({len(tournament.getSchedule().getMatches())} meczów):")
     printSchedule(tournament)
@@ -43,8 +42,8 @@ def runDemo(title, fmt, teams):
 
 def runDoubleEliminationStepByStep(teams):
     print("\n=== Double elimination krok po kroku (4 drużyny) ===")
-    tournament = Tournament(id=2, game=Game(id=2, name="Valorant"), teamLimit=4)
-    tournament.setFormat(DoubleEliminationFormat())
+    tournament = Tournament(id=2, game=Game(id=2, name="Valorant"), teamLimit=4,
+                            format=DoubleEliminationFormat())
     tournament.start(teams[:4])
 
     tournament.enterResult(1, teams[0])

@@ -6,7 +6,7 @@ from models import Game, Schedule, Team
 
 class Tournament:
     def __init__(self, id: int, game: Game, teamLimit: int,
-                 format: Optional[TournamentFormat] = None) -> None:
+                 format: TournamentFormat) -> None:
         if teamLimit < 2:
             raise ValueError("Limit drużyn musi wynosić co najmniej 2")
         self._id = id
@@ -21,8 +21,6 @@ class Tournament:
         self._format = f
 
     def start(self, teams: List[Team]) -> None:
-        if self._format is None:
-            raise ValueError("Przed startem trzeba ustawić format turnieju")
         if self._schedule is not None:
             raise ValueError("Turniej został już rozpoczęty")
         if len(teams) < 2:
