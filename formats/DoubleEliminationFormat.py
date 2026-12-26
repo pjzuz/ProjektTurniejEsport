@@ -1,10 +1,27 @@
+"""Implementacja formatu podwójnej eliminacji (double elimination)."""
+
 from typing import List, Optional
 from formats.base import TournamentFormat
 from models import Match, Schedule, Stage, Team
 
 
 class DoubleEliminationFormat(TournamentFormat):
+    """Format turniejowy podwójnej eliminacji z drabinką górną, dolną oraz wielkim finałem."""
+
     def generateSchedule(self, teams: List[Team]) -> Schedule:
+        """Generuje pełny harmonogram podwójnej eliminacji.
+
+        Tworzy mecze górnej drabinki, dolnej drabinki oraz wielkiego finału.
+
+        Args:
+            teams: Lista drużyn o liczebności będącej potęgą liczby 2 (minimum 4).
+
+        Returns:
+            Wygenerowany harmonogram Schedule.
+
+        Raises:
+            ValueError: Jeśli liczba drużyn jest mniejsza niż 4 lub nie jest potęgą liczby 2.
+        """
         numberOfTeams = len(teams)
         if numberOfTeams < 4 or (numberOfTeams & (numberOfTeams - 1)) != 0:
             raise ValueError("Drabinka podwójnej eliminacji wymaga ilości drużyn będącej potęgą 2 (minimum 4)")
@@ -39,6 +56,18 @@ class DoubleEliminationFormat(TournamentFormat):
         return Schedule(matches)
 
     def applyResults(self, schedule: Schedule, matchId: int, winner: Team) -> None:
+        """Zapisuje wynik meczu i przemieszcza zwycięzcę oraz przegranego w drabinkach.
+
+        Args:
+            schedule: Harmonogram turnieju.
+            matchId: Identyfikator rozegranego meczu.
+            winner: Zwycięska drużyna meczu.
+
+        Raises:
+            ValueError: Jeśli mecz nie istnieje, nie ma jeszcze przypisanych obu
+                drużyn, wynik został już wprowadzony albo zwycięzca nie należy
+                do drużyn uczestniczących w meczu.
+        """
         match = schedule.getMatch(matchId)
 
         if match.TeamA is None or match.TeamB is None:
@@ -80,10 +109,12 @@ class DoubleEliminationFormat(TournamentFormat):
         # final
 
     def isFinished(self, schedule: Schedule) -> bool:
+        """Sprawdza, czy wielki finał ma już ustalonego zwycięzcę."""
         matches = schedule.getMatches()
         return bool(matches) and matches[-1].winner is not None
 
     def determineWinner(self, schedule: Schedule) -> Optional[Team]:
+        """Zwraca zwycięzcę wielkiego finału albo None, jeśli turniej jeszcze trwa."""
         if not self.isFinished(schedule):
             return None
         return schedule.getMatches()[-1].winner
